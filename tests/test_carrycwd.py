@@ -13,7 +13,8 @@ class RealGitTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="carrycwd-")
         self.addCleanup(self.temp.cleanup)
-        self.base = Path(self.temp.name)
+        # Use the physical path even under macOS /var or Windows short-name aliases.
+        self.base = Path(self.temp.name).resolve(strict=True)
         self.origin = self.base / "primary tree"
         self.other = self.base / "feature tree"
         self.origin.mkdir()
